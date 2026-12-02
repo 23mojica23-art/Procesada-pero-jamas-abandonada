@@ -1,6 +1,6 @@
 (() => {
   const C = window.APP_CONFIG;
-  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
   const $ = (id) => document.getElementById(id);
 
   // ---------- menú ☰ y secciones ----------
@@ -55,29 +55,35 @@
   const esc = (t) => (t == null ? "" : String(t)).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const NUEVO = { si: "Quiere otro libro", tal_vez: "Tal vez otro libro", no: "No por ahora" };
 
+  let clave = null;
+  try { clave = sessionStorage.getItem("panel_clave"); } catch (_) {}
   async function initPanel() {
     if (started) return; started = true;
-    const { data } = await sb.auth.getSession();
-    data.session ? showDash() : showLogin();
+    if (clave && await load()) showDash(); else showLogin();
   }
   function showLogin() { $("login").style.display = "block"; $("dash").style.display = "none"; }
-  async function showDash() { $("login").style.display = "none"; $("dash").style.display = "block"; await load(); }
+  function showDash() { $("login").style.display = "none"; $("dash").style.display = "block"; stats(); render(); }
 
   $("lf").addEventListener("submit", async (e) => {
     e.preventDefault(); $("lerr").style.display = "none";
     $("lbtn").disabled = true; $("lbtn").textContent = "Entrando…";
-    const { error } = await sb.auth.signInWithPassword({ email: C.AUTHOR_EMAIL, password: $("lpass").value });
+    clave = $("lpass").value;
+    const ok = await load();
     $("lbtn").disabled = false; $("lbtn").textContent = "Entrar";
-    if (error) return showErr($("lerr"), "Contraseña incorrecta. Inténtalo de nuevo.");
+    if (!ok) { clave = null; return showErr($("lerr"), "Contraseña incorrecta. Inténtalo de nuevo."); }
+    try { sessionStorage.setItem("panel_clave", clave); } catch (_) {}
     $("lpass").value = ""; showDash();
   });
-  $("logout").addEventListener("click", async () => { await sb.auth.signOut(); rows = []; $("list").innerHTML = ""; showLogin(); });
+  $("logout").addEventListener("click", () => {
+    clave = null; rows = []; $("list").innerHTML = "";
+    try { sessionStorage.removeItem("panel_clave"); } catch (_) {}
+    showLogin();
+  });
 
   async function load() {
-    $("list").innerHTML = '<p class="empty">Cargando testimonios…</p>';
-    const { data, error } = await sb.from("testimonios").select("*").order("creado_en", { ascending: false });
-    if (error) { $("list").innerHTML = '<p class="empty">No se pudieron cargar los testimonios.</p>'; console.error(error); return; }
-    rows = data || []; stats(); render();
+    const { data, error } = await sb.rpc("obtener_testimonios", { clave });
+    if (error) { console.error(error); return false; }
+    rows = data || []; return true;
   }
 
   function stats() {
@@ -125,6 +131,5 @@
     a.download = "testimonios.csv"; a.click();
   });
 
-  sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") showLogin(); });
   route();
 })();

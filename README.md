@@ -21,10 +21,10 @@ su capítulo favorito, el aprendizaje que se llevan, una calificación y si quie
 
 ## Configuración
 
-1. En Supabase, abre **SQL Editor**, pega `supabase/schema.sql` y ejecútalo.
+1. En Supabase, abre **SQL Editor**, pega `supabase/schema.sql`, cambia la contraseña del panel y ejecútalo.
 2. En **Project Settings → API**, copia la *Project URL* y la clave *anon public*.
-3. En **Authentication → Users → Add user**, crea la cuenta de la autora (correo + contraseña)
-   y luego ejecuta `insert into public.autoras (email) values ('ese-correo');`.
-4. Rellena `config.js` con la URL, la clave *anon* y el correo de la autora.
+3. La contraseña del panel se define en `schema.sql` (línea `ESCRIBE_AQUI_LA_CONTRASEÑA`) y se guarda
+   cifrada en la base de datos; la página nunca la contiene.
+4. Rellena `config.js` con la URL y la clave *anon*.
    (La clave *anon* es pública por diseño; la seguridad la dan las políticas RLS.)
 5. Publica la página (GitHub Pages o Netlify) y usa esa dirección para el código QR.

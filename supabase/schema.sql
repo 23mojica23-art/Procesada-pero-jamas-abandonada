@@ -28,20 +28,40 @@ create policy "lectoras pueden enviar"
 
 -- (Sin política de SELECT: las respuestas solo se ven desde el panel de Supabase.)
 
--- ============ Panel de control de la autora ============
--- Lista de correos autorizados a LEER los testimonios.
-create table if not exists public.autoras (
-  email text primary key
+-- ============ Panel de control de la autora (solo contraseña) ============
+-- La contraseña NO está en la página web: aquí se guarda cifrada y la base de datos la verifica.
+create extension if not exists pgcrypto;
+
+create table if not exists public.panel_config (
+  id int primary key default 1 check (id = 1),
+  clave_hash text not null
 );
-alter table public.autoras enable row level security;
--- (Sin políticas: nadie puede leer ni modificar esta lista desde la web.)
+alter table public.panel_config enable row level security;
+-- (Sin políticas: nadie puede leer esta tabla desde la web.)
 
--- Solo las cuentas cuyo correo esté en "autoras" pueden leer los testimonios.
-drop policy if exists "autora puede leer" on public.testimonios;
-create policy "autora puede leer"
-  on public.testimonios for select
-  to authenticated
-  using (exists (select 1 from public.autoras a where a.email = (auth.jwt() ->> 'email')));
+-- 👉 Antes de ejecutar, cambia ESCRIBE_AQUI_LA_CONTRASEÑA por la contraseña del panel.
+insert into public.panel_config (id, clave_hash)
+values (1, crypt('ESCRIBE_AQUI_LA_CONTRASEÑA', gen_salt('bf')))
+on conflict (id) do update set clave_hash = excluded.clave_hash;
 
--- Después de crear la cuenta de la autora en Authentication → Users, añade su correo:
--- insert into public.autoras (email) values ('correo-de-la-autora@ejemplo.com');
+-- Devuelve los testimonios solo si la contraseña es correcta.
+create or replace function public.obtener_testimonios(clave text)
+returns setof public.testimonios
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+begin
+  if not exists (select 1 from public.panel_config where clave_hash = crypt(clave, clave_hash)) then
+    perform pg_sleep(1);  -- frena intentos de adivinar
+    raise exception 'clave incorrecta' using errcode = '28P01';
+  end if;
+  return query select * from public.testimonios order by creado_en desc;
+end;
+$$;
+
+revoke all on function public.obtener_testimonios(text) from public;
+grant execute on function public.obtener_testimonios(text) to anon, authenticated;
+
+-- Para cambiar la contraseña más adelante:
+-- update public.panel_config set clave_hash = crypt('NUEVA_CONTRASEÑA', gen_salt('bf')) where id = 1;
