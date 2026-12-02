@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesada pero jamás abandonada · Cuéntanos tu proceso</title>
+<meta name="description" content="Comparte con la Dra. Marisabel Benítez Reyes cómo fue tu proceso al leer «Procesada pero jamás abandonada».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #221a1f; --muted: #6a5b63; --plum: #5a2341; --gold: #a8834a;
+    --paper: #fbf7f1; --card: #ffffff; --line: #e4d8c8; --focus: #a8834a33;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.55; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { text-align: center; margin-bottom: 28px; }
+  .orn { width: 180px; height: 20px; }
+  .kicker { letter-spacing: .25em; text-transform: uppercase; font-size: 13px; color: var(--gold); margin-top: 14px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--plum); font-size: 38px; line-height: 1.1; margin: 8px 0 6px; }
+  .author { font-style: italic; color: var(--muted); }
+  .intro { margin: 18px 0 0; color: var(--ink); }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; box-shadow: 0 6px 24px #5a234112; }
+  .field { margin-bottom: 22px; }
+  label, legend { display: block; font-weight: 600; color: var(--plum); margin-bottom: 6px; font-size: 17px; }
+  .hint { display: block; font-weight: 400; font-style: italic; color: var(--muted); font-size: 15px; margin-top: -2px; margin-bottom: 8px; }
+  .opt { font-weight: 400; color: var(--muted); font-size: 14px; }
+  input[type=text], input[type=email], textarea, select {
+    width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: #fffdf9;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px var(--focus); }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { font-weight: 400; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; margin: 0; background: #fffdf9; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices input:checked + span { color: var(--plum); font-weight: 600; }
+  .choices label:has(input:checked) { border-color: var(--plum); background: #5a23410d; }
+  .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+  .stars input { position: absolute; opacity: 0; }
+  .stars label { font-size: 30px; color: #d9ccbb; cursor: pointer; margin: 0; line-height: 1; }
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--gold); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--ink); }
+  .check input { margin-top: 6px; width: 18px; height: 18px; accent-color: var(--plum); }
+  button { width: 100%; font: inherit; font-size: 19px; font-weight: 600; color: #fff; background: var(--plum);
+    border: 0; border-radius: 12px; padding: 14px; cursor: pointer; letter-spacing: .02em; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .msg { display: none; text-align: center; padding: 28px 12px; }
+  .msg h2 { font-family: 'Cormorant Garamond', serif; color: var(--plum); font-size: 32px; margin: 10px 0; font-weight: 500; }
+  .err { display: none; color: #9b1c1c; background: #fdecec; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 16px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 28px; font-style: italic; }
+  .hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="orn" viewBox="0 0 220 24" aria-hidden="true"><g fill="none" stroke="#a8834a" stroke-width="1.1" stroke-linecap="round"><path d="M4 12 H78"/><path d="M142 12 H216"/><path d="M78 12 C88 12 92 4 100 6 C105 7 104 13 99 13 C95 13 96 9 99 9"/><path d="M142 12 C132 12 128 4 120 6 C115 7 116 13 121 13 C125 13 124 9 121 9"/><path d="M78 12 C88 12 92 20 100 18 C105 17 104 11 99 11"/><path d="M142 12 C132 12 128 20 120 18 C115 17 116 11 121 11"/></g><path d="M110 4 L114 12 L110 20 L106 12 Z" fill="#5a2341"/></svg>
+    <div class="kicker">Tu voz importa</div>
+    <h1>Procesada pero jamás abandonada</h1>
+    <div class="author">Dra. Marisabel Benítez Reyes</div>
+    <p class="intro">Gracias por recorrer estas páginas. Me encantaría saber cómo Dios te habló a través de este libro. Tu testimonio puede ser el aliento que otra mujer necesita.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="err" id="err"></div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="field">
+      <label for="nombre">¿Cuál es tu nombre?</label>
+      <input type="text" id="nombre" name="nombre" required maxlength="120" autocomplete="name">
+    </div>
+
+    <div class="field">
+      <label for="ubicacion">¿Desde dónde nos lees? <span class="opt">(opcional)</span></label>
+      <input type="text" id="ubicacion" name="ubicacion" maxlength="120" placeholder="Ciudad y país">
+    </div>
+
+    <div class="field">
+      <label for="proceso">¿Cómo fue tu proceso leyendo el libro?</label>
+      <span class="hint">¿Qué estabas viviendo? ¿Qué cambió en ti mientras leías?</span>
+      <textarea id="proceso" name="proceso" required maxlength="5000"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="gusto">¿Qué fue lo que más te gustó del libro?</label>
+      <textarea id="gusto" name="lo_que_mas_gusto" maxlength="3000"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="capitulo">¿Qué capítulo te tocó más el corazón? <span class="opt">(opcional)</span></label>
+      <select id="capitulo" name="capitulo_favorito">
+        <option value="">Elige uno…</option>
+        <option>Prólogo</option>
+        <option>1 · El diseño eterno de la mujer</option>
+        <option>Capítulo especial · Mi historia</option>
+        <option>2 · Cuando el proceso llega</option>
+        <option>3 · Mujeres procesadas… pero jamás abandonadas</option>
+        <option>4 · Dependía completamente de Él</option>
+        <option>5 · Mi verdadero renacer</option>
+        <option>6 · Cuando Dios me enseñó a caminar de nuevo</option>
+        <option>7 · Sanar no fue fácil, pero sí necesario</option>
+        <option>8 · Restaurándome desde adentro</option>
+        <option>9 · Sanidad y afirmación del llamado</option>
+        <option>10 · Envío y obediencia</option>
+        <option>11 · El respaldo sobrenatural</option>
+        <option>Carta final a la lectora</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="aprendizaje">¿Qué aprendizaje te llevas?</label>
+      <textarea id="aprendizaje" name="aprendizaje" maxlength="3000"></textarea>
+    </div>
+
+    <fieldset>
+      <legend>¿Cuánto te bendijo este libro?</legend>
+      <div class="stars">
+        <input type="radio" id="s5" name="calificacion" value="5"><label for="s5" title="5">★</label>
+        <input type="radio" id="s4" name="calificacion" value="4"><label for="s4" title="4">★</label>
+        <input type="radio" id="s3" name="calificacion" value="3"><label for="s3" title="3">★</label>
+        <input type="radio" id="s2" name="calificacion" value="2"><label for="s2" title="2">★</label>
+        <input type="radio" id="s1" name="calificacion" value="1"><label for="s1" title="1">★</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>¿Te gustaría que la autora escribiera un nuevo libro?</legend>
+      <div class="choices">
+        <label><input type="radio" name="quiere_nuevo_libro" value="si"><span>Sí, ¡lo espero!</span></label>
+        <label><input type="radio" name="quiere_nuevo_libro" value="tal_vez"><span>Tal vez</span></label>
+        <label><input type="radio" name="quiere_nuevo_libro" value="no"><span>No por ahora</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="tema">¿Sobre qué te gustaría que tratara el próximo libro? <span class="opt">(opcional)</span></label>
+      <textarea id="tema" name="tema_nuevo_libro" maxlength="2000" style="min-height:80px"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="email">Tu correo <span class="opt">(opcional, para avisarte del próximo libro)</span></label>
+      <input type="email" id="email" name="email" maxlength="200" autocomplete="email">
+    </div>
+
+    <div class="field">
+      <label class="check"><input type="checkbox" name="permite_compartir" id="permite"><span>Doy permiso para que mi testimonio se comparta (solo con mi nombre de pila).</span></label>
+    </div>
+
+    <button type="submit" id="btn">Enviar mi testimonio</button>
+  </form>
+
+  <div class="msg" id="ok">
+    <svg width="46" height="36" viewBox="0 0 40 32" aria-hidden="true"><g transform="translate(20 16)"><path d="M0 0 C-4 -12 -18 -16 -17 -6 C-16 0 -6 1 0 0 Z" fill="#5a2341"/><path d="M0 0 C4 -12 18 -16 17 -6 C16 0 6 1 0 0 Z" fill="#5a2341"/><path d="M0 1 C-3 8 -12 12 -12 5 C-11 1 -5 1 0 1 Z" fill="#a8834a"/><path d="M0 1 C3 8 12 12 12 5 C11 1 5 1 0 1 Z" fill="#a8834a"/></g></svg>
+    <h2>¡Gracias por compartir!</h2>
+    <p>Tu testimonio llegó a la autora. Recuerda: fuiste procesada, pero jamás abandonada.</p>
+  </div>
+
+  <footer>«Si Dios lo hizo conmigo… lo hará contigo también».</footer>
+</div>
+
+<script>
+  // ==== Configuración de la base de datos (Supabase) ====
+  const SUPABASE_URL = "__SUPABASE_URL__";
+  const SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+  const TABLE = "testimonios";
+
+  const f = document.getElementById("f"), btn = document.getElementById("btn"), err = document.getElementById("err");
+  function showErr(t) { err.textContent = t; err.style.display = "block"; err.scrollIntoView({behavior: "smooth", block: "center"}); }
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.style.display = "none";
+    const d = new FormData(f);
+    if (d.get("website")) return; // anti-spam
+    const nombre = (d.get("nombre") || "").trim(), proceso = (d.get("proceso") || "").trim();
+    if (!nombre) return showErr("Por favor, escribe tu nombre.");
+    if (!proceso) return showErr("Cuéntanos, aunque sea en pocas palabras, cómo fue tu proceso leyendo el libro.");
+    const row = {
+      nombre,
+      ubicacion: (d.get("ubicacion") || "").trim() || null,
+      proceso,
+      lo_que_mas_gusto: (d.get("lo_que_mas_gusto") || "").trim() || null,
+      capitulo_favorito: d.get("capitulo_favorito") || null,
+      aprendizaje: (d.get("aprendizaje") || "").trim() || null,
+      calificacion: d.get("calificacion") ? Number(d.get("calificacion")) : null,
+      quiere_nuevo_libro: d.get("quiere_nuevo_libro") || null,
+      tema_nuevo_libro: (d.get("tema_nuevo_libro") || "").trim() || null,
+      email: (d.get("email") || "").trim() || null,
+      permite_compartir: d.get("permite_compartir") === "on"
+    };
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+        method: "POST",
+        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                   "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify(row)
+      });
+      if (!r.ok) throw new Error(await r.text());
+      f.style.display = "none";
+      document.getElementById("ok").style.display = "block";
+      window.scrollTo({top: 0, behavior: "smooth"});
+    } catch (x) {
+      showErr("No pudimos enviar tu testimonio en este momento. Revisa tu conexión e inténtalo de nuevo.");
+      btn.disabled = false; btn.textContent = "Enviar mi testimonio";
+    }
+  });
+</script>
+</body>
+</html>
