@@ -28,6 +28,11 @@ create policy "lectoras pueden enviar"
 
 -- (Sin política de SELECT: las respuestas solo se ven desde el panel de Supabase.)
 
+-- Permisos explícitos (el proyecto no da acceso automático a tablas nuevas).
+grant usage on schema public to anon, authenticated;
+grant insert on public.testimonios to anon, authenticated;
+revoke select, update, delete on public.testimonios from anon, authenticated;
+
 -- ============ Panel de control de la autora (solo contraseña) ============
 -- La contraseña NO está en la página web: aquí se guarda cifrada y la base de datos la verifica.
 create extension if not exists pgcrypto;
@@ -42,7 +47,8 @@ alter table public.panel_config enable row level security;
 -- 👉 Antes de ejecutar, cambia ESCRIBE_AQUI_LA_CONTRASEÑA por la contraseña del panel.
 insert into public.panel_config (id, clave_hash)
 values (1, crypt('ESCRIBE_AQUI_LA_CONTRASEÑA', gen_salt('bf')))
-on conflict (id) do update set clave_hash = excluded.clave_hash;
+on conflict (id) do nothing;
+revoke all on public.panel_config from anon, authenticated;
 
 -- Devuelve los testimonios solo si la contraseña es correcta.
 create or replace function public.obtener_testimonios(clave text)
