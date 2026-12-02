@@ -27,3 +27,21 @@ create policy "lectoras pueden enviar"
   with check (true);
 
 -- (Sin política de SELECT: las respuestas solo se ven desde el panel de Supabase.)
+
+-- ============ Panel de control de la autora ============
+-- Lista de correos autorizados a LEER los testimonios.
+create table if not exists public.autoras (
+  email text primary key
+);
+alter table public.autoras enable row level security;
+-- (Sin políticas: nadie puede leer ni modificar esta lista desde la web.)
+
+-- Solo las cuentas cuyo correo esté en "autoras" pueden leer los testimonios.
+drop policy if exists "autora puede leer" on public.testimonios;
+create policy "autora puede leer"
+  on public.testimonios for select
+  to authenticated
+  using (exists (select 1 from public.autoras a where a.email = (auth.jwt() ->> 'email')));
+
+-- Después de crear la cuenta de la autora en Authentication → Users, añade su correo:
+-- insert into public.autoras (email) values ('correo-de-la-autora@ejemplo.com');
